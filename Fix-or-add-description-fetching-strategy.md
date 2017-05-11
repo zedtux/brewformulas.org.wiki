@@ -24,3 +24,9 @@ If you'd like to cover more description with the default strategy, you want to u
 In order to add your case in the feature file, you'll need to dump the formula homepage HTML as a fixture file. To do so, I wrote the Rake task `rake brewformulas:dump_homepage[<formula name from DB]`.
 This task will load the record from the DB, take the homepage URL, fetch it, and save it in the `features/fixtures/webmock/<formula_name>` path.
 Finally, thanks to [WebMock](https://github.com/bblimke/webmock), Cucumber will call the URL, and the fixture will be returned.
+
+### Github strategy
+
+The Github strategy is using an Xpath in order to fetch the description.
+
+The pro is that it is very efficient, the con is that when Github release an update of the page HTML semantic, then this strategy fail.
